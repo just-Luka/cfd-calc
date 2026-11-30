@@ -1,0 +1,15 @@
+{
+  "function": "hedgedLots",
+  "cases": [
+    {"name": "net margins only the difference", "args": {"longLots": "3", "shortLots": "1", "policy": "net"}, "expected": "2"},
+    {"name": "largerLeg margins the bigger side", "args": {"longLots": "3", "shortLots": "1", "policy": "largerLeg"}, "expected": "3"},
+    {"name": "sum margins both sides", "args": {"longLots": "3", "shortLots": "1", "policy": "sum"}, "expected": "4"},
+    {"name": "a custom hedged factor", "args": {"longLots": "3", "shortLots": "1", "policy": {"hedgedFactor": "0.25"}}, "expected": "2.5"},
+    {"name": "fully hedged, net", "args": {"longLots": "2", "shortLots": "2", "policy": "net"}, "expected": "0"},
+    {"name": "fully hedged, largerLeg", "args": {"longLots": "2", "shortLots": "2", "policy": "largerLeg"}, "expected": "2"},
+    {"name": "fully hedged, sum", "args": {"longLots": "2", "shortLots": "2", "policy": "sum"}, "expected": "4"},
+    {"name": "one-sided position is margined in full", "args": {"longLots": "0", "shortLots": "1.5", "policy": "net"}, "expected": "1.5"},
+    {"name": "a hedged factor above 1 is rejected", "args": {"longLots": "1", "shortLots": "1", "policy": {"hedgedFactor": "1.5"}}, "throws": true},
+    {"name": "an unknown policy is rejected", "args": {"longLots": "1", "shortLots": "1", "policy": "half"}, "throws": true}
+  ]
+}

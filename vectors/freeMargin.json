@@ -1,0 +1,8 @@
+{
+  "function": "freeMargin",
+  "cases": [
+    {"name": "equity above used margin", "args": {"equity": "5000", "usedMargin": "2000"}, "expected": "3000"},
+    {"name": "negative when over-margined", "args": {"equity": "1000", "usedMargin": "3000"}, "expected": "-2000"},
+    {"name": "negative used margin is rejected", "args": {"equity": "1000", "usedMargin": "-1"}, "throws": true}
+  ]
+}

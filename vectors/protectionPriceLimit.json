@@ -1,0 +1,12 @@
+{
+  "function": "protectionPriceLimit",
+  "cases": [
+    { "name": "buy stop loss must be at least one tick below", "args": { "referencePrice": "1.1", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": { "bound": "max", "price": "1.09999" } },
+    { "name": "buy take profit must be at least one tick above", "args": { "referencePrice": "1.1", "side": "buy", "kind": "takeProfit", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": { "bound": "min", "price": "1.10001" } },
+    { "name": "sell stop loss with a minimum distance", "args": { "referencePrice": "1.1", "side": "sell", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"}, "minDistance": "0.0005" }, "expected": { "bound": "min", "price": "1.1005" } },
+    { "name": "sell take profit with a minimum distance", "args": { "referencePrice": "1.1", "side": "sell", "kind": "takeProfit", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"}, "minDistance": "0.0005" }, "expected": { "bound": "max", "price": "1.0995" } },
+    { "name": "a minimum distance smaller than a tick falls back to one tick", "args": { "referencePrice": "150.25", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"USDJPY","pipSize":"0.01","tickSize":"0.001","contractSize":"100000"}, "minDistance": "0.0001" }, "expected": { "bound": "max", "price": "150.249" } },
+    { "name": "an off-grid limit is snapped away from the reference", "args": { "referencePrice": "18000.05", "side": "buy", "kind": "takeProfit", "instrument": {"symbol":"INDEX","pipSize":"1","tickSize":"0.1","contractSize":"1"}, "minDistance": "2" }, "expected": { "bound": "min", "price": "18002.1" } },
+    { "name": "a negative minimum distance is rejected", "args": { "referencePrice": "1.1", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"}, "minDistance": "-1" }, "throws": true }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "function": "marginLevel",
+  "cases": [
+    {"name": "250 percent", "args": {"equity": "5000", "usedMargin": "2000"}, "expected": "250"},
+    {"name": "no margin in use", "args": {"equity": "5000", "usedMargin": "0"}, "expected": null},
+    {"name": "rounded to 2 decimals", "args": {"equity": "1000", "usedMargin": "3000"}, "expected": "33.33"},
+    {"name": "negative equity", "args": {"equity": "-1000", "usedMargin": "2000"}, "expected": "-50"}
+  ]
+}

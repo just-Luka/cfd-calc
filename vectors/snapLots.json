@@ -1,0 +1,13 @@
+{
+  "function": "snapLots",
+  "cases": [
+    {"name": "rounds down by default", "args": {"lots": "0.157", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": "0.15"},
+    {"name": "nearest", "args": {"lots": "0.157", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01", "rounding": "nearest"}, "expected": "0.16"},
+    {"name": "up", "args": {"lots": "0.151", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01", "rounding": "up"}, "expected": "0.16"},
+    {"name": "a half step rounds away from zero with nearest", "args": {"lots": "0.155", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01", "rounding": "nearest"}, "expected": "0.16"},
+    {"name": "a size below the minimum is raised to it", "args": {"lots": "0.004", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": "0.01"},
+    {"name": "a size above the maximum is lowered to it", "args": {"lots": "250", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": "100"},
+    {"name": "a size on the grid is unchanged", "args": {"lots": "2.5", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": "2.5"},
+    {"name": "an unknown rounding mode is rejected", "args": {"lots": "1", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01", "rounding": "banker"}, "throws": true}
+  ]
+}

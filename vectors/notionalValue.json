@@ -1,0 +1,11 @@
+{
+  "function": "notionalValue",
+  "cases": [
+    {"name": "half a lot of EURUSD", "args": {"lots": "0.5", "price": "1.1", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}}, "expected": "55000"},
+    {"name": "converted to the account currency", "args": {"lots": "0.5", "price": "1.1", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "conversionRate": "0.79"}, "expected": "43450"},
+    {"name": "index CFD with contract size 1", "args": {"lots": "3", "price": "18000", "instrument": {"symbol": "INDEX", "pipSize": "1", "tickSize": "0.1", "contractSize": "1"}}, "expected": "54000"},
+    {"name": "zero lots is zero", "args": {"lots": "0", "price": "1.1", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}}, "expected": "0"},
+    {"name": "a zero price is rejected", "args": {"lots": "1", "price": "0", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}}, "throws": true},
+    {"name": "negative lots is rejected", "args": {"lots": "-1", "price": "1.1", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}}, "throws": true}
+  ]
+}

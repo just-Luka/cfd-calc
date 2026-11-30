@@ -1,0 +1,14 @@
+{
+  "function": "protectionPriceFromPips",
+  "cases": [
+    { "name": "buy stop loss is below entry", "args": { "entryPrice": "1.1", "pips": "20", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.098" },
+    { "name": "buy take profit is above entry", "args": { "entryPrice": "1.1", "pips": "20", "side": "buy", "kind": "takeProfit", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.102" },
+    { "name": "sell stop loss is above entry", "args": { "entryPrice": "1.1", "pips": "20", "side": "sell", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.102" },
+    { "name": "sell take profit is below entry", "args": { "entryPrice": "1.1", "pips": "20", "side": "sell", "kind": "takeProfit", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.098" },
+    { "name": "JPY pair with a fractional pip", "args": { "entryPrice": "150.25", "pips": "35.5", "side": "sell", "kind": "takeProfit", "instrument": {"symbol":"USDJPY","pipSize":"0.01","tickSize":"0.001","contractSize":"100000"} }, "expected": "149.895" },
+    { "name": "a fractional pip finer than a tick snaps to the nearest tick", "args": { "entryPrice": "1.25", "pips": "0.75", "side": "buy", "kind": "takeProfit", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.25008" },
+    { "name": "a fractional pip finer than a tick, snapped down", "args": { "entryPrice": "1.25", "pips": "0.75", "side": "buy", "kind": "takeProfit", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"}, "rounding": "down" }, "expected": "1.25007" },
+    { "name": "an unknown side is rejected", "args": { "entryPrice": "1.1", "pips": "20", "side": "long", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "throws": true },
+    { "name": "an unknown kind is rejected", "args": { "entryPrice": "1.1", "pips": "20", "side": "buy", "kind": "trailing", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "throws": true }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "function": "commission",
+  "cases": [
+    {"name": "per lot", "args": {"lots": "2", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "rule": {"type": "perLot", "value": "3.5"}}, "expected": "7"},
+    {"name": "per lot, round trip", "args": {"lots": "2", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "rule": {"type": "perLot", "value": "3.5"}, "sides": 2}, "expected": "14"},
+    {"name": "percent of notional", "args": {"lots": "50", "instrument": {"symbol": "STOCK", "pipSize": "0.01", "tickSize": "0.01", "contractSize": "1"}, "price": "180", "rule": {"type": "percent", "value": "0.08"}}, "expected": "7.2"},
+    {"name": "percent with a minimum", "args": {"lots": "50", "instrument": {"symbol": "STOCK", "pipSize": "0.01", "tickSize": "0.01", "contractSize": "1"}, "price": "180", "rule": {"type": "percent", "value": "0.08", "minimum": "10"}}, "expected": "10"},
+    {"name": "the minimum applies per side", "args": {"lots": "50", "instrument": {"symbol": "STOCK", "pipSize": "0.01", "tickSize": "0.01", "contractSize": "1"}, "price": "180", "rule": {"type": "percent", "value": "0.08", "minimum": "10"}, "sides": 2}, "expected": "20"},
+    {"name": "per million of notional", "args": {"lots": "0.5", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "price": "1.1", "rule": {"type": "perMillion", "value": "30"}}, "expected": "1.65"},
+    {"name": "per million with currency conversion", "args": {"lots": "0.5", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "price": "1.1", "conversionRate": "0.79", "rule": {"type": "perMillion", "value": "30"}}, "expected": "1.3035"},
+    {"name": "per unit, such as cents per share", "args": {"lots": "200", "instrument": {"symbol": "STOCK", "pipSize": "0.01", "tickSize": "0.01", "contractSize": "1"}, "rule": {"type": "perUnit", "value": "0.02"}}, "expected": "4"},
+    {"name": "per unit uses the contract size", "args": {"lots": "0.5", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "rule": {"type": "perUnit", "value": "0.00003"}}, "expected": "1.5"},
+    {"name": "fixed per trade", "args": {"lots": "7", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "rule": {"type": "fixed", "value": "5"}}, "expected": "5"},
+    {"name": "a percent rule without a price is rejected", "args": {"lots": "1", "instrument": {"symbol": "STOCK", "pipSize": "0.01", "tickSize": "0.01", "contractSize": "1"}, "rule": {"type": "percent", "value": "0.08"}}, "throws": true},
+    {"name": "an unknown rule type is rejected", "args": {"lots": "1", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "rule": {"type": "perTick", "value": "1"}}, "throws": true},
+    {"name": "three sides is rejected", "args": {"lots": "1", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "rule": {"type": "fixed", "value": "5"}, "sides": 3}, "throws": true}
+  ]
+}

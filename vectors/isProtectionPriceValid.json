@@ -1,0 +1,11 @@
+{
+  "function": "isProtectionPriceValid",
+  "cases": [
+    { "name": "buy stop loss one tick below is valid", "args": { "price": "1.09999", "referencePrice": "1.1", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": true },
+    { "name": "buy stop loss at the reference is invalid", "args": { "price": "1.1", "referencePrice": "1.1", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": false },
+    { "name": "buy stop loss above the reference is invalid", "args": { "price": "1.101", "referencePrice": "1.1", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": false },
+    { "name": "sell stop loss inside the minimum distance is invalid", "args": { "price": "1.1004", "referencePrice": "1.1", "side": "sell", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"}, "minDistance": "0.0005" }, "expected": false },
+    { "name": "sell stop loss exactly at the minimum distance is valid", "args": { "price": "1.1005", "referencePrice": "1.1", "side": "sell", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"}, "minDistance": "0.0005" }, "expected": true },
+    { "name": "sell take profit below the reference is valid", "args": { "price": "1.09", "referencePrice": "1.1", "side": "sell", "kind": "takeProfit", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": true }
+  ]
+}

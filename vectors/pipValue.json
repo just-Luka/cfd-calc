@@ -1,0 +1,11 @@
+{
+  "function": "pipValue",
+  "cases": [
+    { "name": "1 standard lot of EURUSD in a USD account", "args": { "lots": "1", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "10" },
+    { "name": "1 micro lot of EURUSD", "args": { "lots": "0.01", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "0.1" },
+    { "name": "USDJPY converted from JPY to USD", "args": { "lots": "1", "instrument": {"symbol":"USDJPY","pipSize":"0.01","tickSize":"0.001","contractSize":"100000"}, "conversionRate": "0.0067" }, "expected": "6.7" },
+    { "name": "index CFD with contract size 1", "args": { "lots": "3", "instrument": {"symbol":"INDEX","pipSize":"1","tickSize":"0.1","contractSize":"1"}, "conversionRate": "0.79" }, "expected": "2.37" },
+    { "name": "zero lots is rejected", "args": { "lots": "0", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "throws": true },
+    { "name": "zero conversion rate is rejected", "args": { "lots": "1", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"}, "conversionRate": "0" }, "throws": true }
+  ]
+}

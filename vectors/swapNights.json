@@ -1,0 +1,11 @@
+{
+  "function": "swapNights",
+  "cases": [
+    {"name": "triple-swap day", "args": {"weekday": "wed", "tripleSwapWeekday": "wed"}, "expected": 3},
+    {"name": "ordinary weekday", "args": {"weekday": "mon", "tripleSwapWeekday": "wed"}, "expected": 1},
+    {"name": "weekend is not charged by default", "args": {"weekday": "sat", "tripleSwapWeekday": "wed"}, "expected": 0},
+    {"name": "Friday as the triple-swap day", "args": {"weekday": "fri", "tripleSwapWeekday": "fri"}, "expected": 3},
+    {"name": "an instrument charged every day with no triple swap", "args": {"weekday": "sat", "tripleSwapWeekday": null, "chargedWeekdays": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}, "expected": 1},
+    {"name": "an unknown weekday is rejected", "args": {"weekday": "xyz", "tripleSwapWeekday": "wed"}, "throws": true}
+  ]
+}

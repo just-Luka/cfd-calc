@@ -1,0 +1,9 @@
+{
+  "function": "marginRequired",
+  "cases": [
+    {"name": "1 lot of EURUSD at 2 percent", "args": {"lots": "1", "price": "1.1", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "marginRate": "0.02"}, "expected": "2200"},
+    {"name": "with currency conversion", "args": {"lots": "0.5", "price": "1.1", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "marginRate": "0.05", "conversionRate": "0.79"}, "expected": "2172.5"},
+    {"name": "index CFD at 5 percent", "args": {"lots": "3", "price": "18000", "instrument": {"symbol": "INDEX", "pipSize": "1", "tickSize": "0.1", "contractSize": "1"}, "marginRate": "0.05"}, "expected": "2700"},
+    {"name": "a zero margin rate is rejected", "args": {"lots": "1", "price": "1.1", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "marginRate": "0"}, "throws": true}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "cfd-calc",
+  "version": "0.1.0",
+  "description": "Specification-driven pre-trade maths for CFD and FX platforms: pips, prices, margin, swap, commission and trading hours.",
+  "private": true,
+  "keywords": [
+    "cfd",
+    "forex",
+    "fx",
+    "margin",
+    "pip",
+    "swap",
+    "trading",
+    "broker",
+    "calculator"
+  ],
+  "sideEffects": false,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "vectors"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "big.js": "^7.0.1"
+  },
+  "devDependencies": {
+    "@types/big.js": "^7.0.0",
+    "@types/node": "^22.20.7",
+    "typescript": "^7.0.2"
+  }
+}
