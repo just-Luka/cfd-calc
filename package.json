@@ -2,7 +2,15 @@
   "name": "cfd-calc",
   "version": "0.1.0",
   "description": "Specification-driven pre-trade maths for CFD and FX platforms: pips, prices, margin, swap, commission and trading hours.",
-  "private": true,
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/just-Luka/cfd-calc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/just-Luka/cfd-calc/issues"
+  },
+  "homepage": "https://github.com/just-Luka/cfd-calc#readme",
   "keywords": [
     "cfd",
     "forex",
