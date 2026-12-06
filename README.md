@@ -1,10 +1,22 @@
 # cfd-calc
 
+[![npm](https://img.shields.io/npm/v/cfd-calc)](https://www.npmjs.com/package/cfd-calc)
+[![CI](https://github.com/just-Luka/cfd-calc/actions/workflows/ci.yml/badge.svg)](https://github.com/just-Luka/cfd-calc/actions/workflows/ci.yml)
+[![License](https://img.shields.io/npm/l/cfd-calc)](LICENSE)
+
 Pre-trade maths for CFD and FX platforms, driven by the instrument specification.
 
 Every trading front end has to answer the same questions before an order is sent: how far away is this stop in pips, what is that worth in money, which price gives me a 100 USD loss, is this price on the tick grid. `cfd-calc` answers them as pure functions with exact decimal arithmetic.
 
 **Status: 0.1, early.** The results are indicative estimates. The figures a broker's trading server reports are the authoritative ones.
+
+## Installation
+
+```sh
+npm install cfd-calc
+```
+
+Requires Node 22.18 or later.
 
 ## Example
 
@@ -117,8 +129,6 @@ The `vectors/` folder holds every test case as JSON: a function name, named argu
 The expected values were worked out by hand from the formulas above. They have not yet been compared with the output of a trading server.
 
 ## Development
-
-Requires Node 22.18 or later.
 
 ```sh
 npm install
