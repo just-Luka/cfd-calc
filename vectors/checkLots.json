@@ -1,0 +1,14 @@
+{
+  "function": "checkLots",
+  "cases": [
+    {"name": "a size on the grid and in range is valid", "args": {"lots": "0.15", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": {"valid": true}},
+    {"name": "below the minimum", "args": {"lots": "0.005", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": {"valid": false, "reason": "belowMin"}},
+    {"name": "above the maximum", "args": {"lots": "150", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": {"valid": false, "reason": "aboveMax"}},
+    {"name": "between two steps", "args": {"lots": "0.155", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": {"valid": false, "reason": "offStep"}},
+    {"name": "0.3 is a multiple of 0.1 despite binary floating point", "args": {"lots": 0.3, "minLots": 0.1, "maxLots": 100, "lotStep": 0.1}, "expected": {"valid": true}},
+    {"name": "the minimum itself is valid", "args": {"lots": "0.01", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": {"valid": true}},
+    {"name": "the maximum itself is valid", "args": {"lots": "100", "minLots": "0.01", "maxLots": "100", "lotStep": "0.01"}, "expected": {"valid": true}},
+    {"name": "a maximum below the minimum is rejected", "args": {"lots": "1", "minLots": "5", "maxLots": "1", "lotStep": "1"}, "throws": true},
+    {"name": "a zero step is rejected", "args": {"lots": "1", "minLots": "1", "maxLots": "10", "lotStep": "0"}, "throws": true}
+  ]
+}

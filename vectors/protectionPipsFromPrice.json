@@ -1,0 +1,11 @@
+{
+  "function": "protectionPipsFromPrice",
+  "cases": [
+    { "name": "buy stop loss below entry", "args": { "entryPrice": "1.1", "price": "1.098", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "20" },
+    { "name": "buy stop loss on the wrong side is negative", "args": { "entryPrice": "1.1", "price": "1.102", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "-20" },
+    { "name": "sell stop loss above entry", "args": { "entryPrice": "1.1", "price": "1.102", "side": "sell", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "20" },
+    { "name": "buy take profit above entry", "args": { "entryPrice": "1.1", "price": "1.1035", "side": "buy", "kind": "takeProfit", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "35" },
+    { "name": "JPY sell take profit", "args": { "entryPrice": "150.25", "price": "149.895", "side": "sell", "kind": "takeProfit", "instrument": {"symbol":"USDJPY","pipSize":"0.01","tickSize":"0.001","contractSize":"100000"} }, "expected": "35.5" },
+    { "name": "price equal to entry is zero pips", "args": { "entryPrice": "1.1", "price": "1.1", "side": "buy", "kind": "stopLoss", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "0" }
+  ]
+}

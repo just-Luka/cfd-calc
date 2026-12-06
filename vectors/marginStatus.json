@@ -1,0 +1,12 @@
+{
+  "function": "marginStatus",
+  "cases": [
+    {"name": "comfortably above both levels", "args": {"marginLevel": "250", "marginCallLevel": "100", "stopOutLevel": "50"}, "expected": "ok"},
+    {"name": "exactly at the margin-call level", "args": {"marginLevel": "100", "marginCallLevel": "100", "stopOutLevel": "50"}, "expected": "marginCall"},
+    {"name": "between the two levels", "args": {"marginLevel": "80", "marginCallLevel": "100", "stopOutLevel": "50"}, "expected": "marginCall"},
+    {"name": "exactly at the stop-out level", "args": {"marginLevel": "50", "marginCallLevel": "100", "stopOutLevel": "50"}, "expected": "stopOut"},
+    {"name": "below the stop-out level", "args": {"marginLevel": "20", "marginCallLevel": "100", "stopOutLevel": "50"}, "expected": "stopOut"},
+    {"name": "no margin in use", "args": {"marginLevel": null, "marginCallLevel": "100", "stopOutLevel": "50"}, "expected": "ok"},
+    {"name": "a stop-out level above the margin-call level is rejected", "args": {"marginLevel": "80", "marginCallLevel": "50", "stopOutLevel": "100"}, "throws": true}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "function": "hedgedLotsForOrder",
+  "cases": [
+    {"name": "a hedging sell releases margin under net", "args": {"longLots": "3", "shortLots": "1", "side": "sell", "lots": "1", "policy": "net"}, "expected": "-1"},
+    {"name": "a hedging sell is free under largerLeg", "args": {"longLots": "3", "shortLots": "1", "side": "sell", "lots": "1", "policy": "largerLeg"}, "expected": "0"},
+    {"name": "a hedging sell adds margin under sum", "args": {"longLots": "3", "shortLots": "1", "side": "sell", "lots": "1", "policy": "sum"}, "expected": "1"},
+    {"name": "a buy that widens the position adds margin", "args": {"longLots": "3", "shortLots": "1", "side": "buy", "lots": "1", "policy": "net"}, "expected": "1"},
+    {"name": "a sell that flips the net side", "args": {"longLots": "3", "shortLots": "1", "side": "sell", "lots": "3", "policy": "net"}, "expected": "-1"},
+    {"name": "first order with no positions", "args": {"longLots": "0", "shortLots": "0", "side": "buy", "lots": "2", "policy": "largerLeg"}, "expected": "2"},
+    {"name": "an unknown side is rejected", "args": {"longLots": "3", "shortLots": "1", "side": "long", "lots": "1", "policy": "net"}, "throws": true}
+  ]
+}

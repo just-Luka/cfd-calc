@@ -1,0 +1,16 @@
+{
+  "function": "swap",
+  "cases": [
+    {"name": "points, long position is charged", "args": {"lots": "1", "side": "buy", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "swap": {"type": "points", "long": "-7.5", "short": "2.1", "pointSize": "0.00001"}}, "expected": "-7.5"},
+    {"name": "points, short position credited over three nights", "args": {"lots": "2", "side": "sell", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "swap": {"type": "points", "long": "-7.5", "short": "2.1", "pointSize": "0.00001"}, "nights": "3"}, "expected": "12.6"},
+    {"name": "points with currency conversion", "args": {"lots": "1", "side": "buy", "instrument": {"symbol": "USDJPY", "pipSize": "0.01", "tickSize": "0.001", "contractSize": "100000"}, "swap": {"type": "points", "long": "12.3", "short": "-20", "pointSize": "0.001"}, "conversionRate": "0.0067"}, "expected": "8.241"},
+    {"name": "percent, long position", "args": {"lots": "3", "side": "buy", "instrument": {"symbol": "INDEX", "pipSize": "1", "tickSize": "0.1", "contractSize": "1"}, "swap": {"type": "percent", "long": "-3.6", "short": "1.2"}, "price": "18000"}, "expected": "-5.4"},
+    {"name": "percent over three nights", "args": {"lots": "3", "side": "buy", "instrument": {"symbol": "INDEX", "pipSize": "1", "tickSize": "0.1", "contractSize": "1"}, "swap": {"type": "percent", "long": "-3.6", "short": "1.2"}, "price": "18000", "nights": "3"}, "expected": "-16.2"},
+    {"name": "percent with currency conversion", "args": {"lots": "3", "side": "buy", "instrument": {"symbol": "INDEX", "pipSize": "1", "tickSize": "0.1", "contractSize": "1"}, "swap": {"type": "percent", "long": "-3.6", "short": "1.2"}, "price": "18000", "conversionRate": "0.79"}, "expected": "-4.266"},
+    {"name": "percent, short position credited", "args": {"lots": "3", "side": "sell", "instrument": {"symbol": "INDEX", "pipSize": "1", "tickSize": "0.1", "contractSize": "1"}, "swap": {"type": "percent", "long": "-3.6", "short": "1.2"}, "price": "18000"}, "expected": "1.8"},
+    {"name": "percent on a 365-day year", "args": {"lots": "3", "side": "buy", "instrument": {"symbol": "INDEX", "pipSize": "1", "tickSize": "0.1", "contractSize": "1"}, "swap": {"type": "percent", "long": "-3.65", "short": "0", "daysInYear": "365"}, "price": "18000"}, "expected": "-5.4"},
+    {"name": "zero nights is zero", "args": {"lots": "1", "side": "buy", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "swap": {"type": "points", "long": "-7.5", "short": "2.1", "pointSize": "0.00001"}, "nights": "0"}, "expected": "0"},
+    {"name": "a percentage swap without a price is rejected", "args": {"lots": "3", "side": "buy", "instrument": {"symbol": "INDEX", "pipSize": "1", "tickSize": "0.1", "contractSize": "1"}, "swap": {"type": "percent", "long": "-3.6", "short": "1.2"}}, "throws": true},
+    {"name": "an unknown swap type is rejected", "args": {"lots": "1", "side": "buy", "instrument": {"symbol": "EURUSD", "pipSize": "0.0001", "tickSize": "0.00001", "contractSize": "100000"}, "swap": {"type": "money", "long": "1", "short": "1"}}, "throws": true}
+  ]
+}

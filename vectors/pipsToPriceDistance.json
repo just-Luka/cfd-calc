@@ -1,0 +1,8 @@
+{
+  "function": "pipsToPriceDistance",
+  "cases": [
+    { "name": "4-decimal FX pair", "args": { "pips": "25", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "0.0025" },
+    { "name": "JPY pair with a fractional pip", "args": { "pips": "15.3", "instrument": {"symbol":"USDJPY","pipSize":"0.01","tickSize":"0.001","contractSize":"100000"} }, "expected": "0.153" },
+    { "name": "the sign is kept", "args": { "pips": "-25", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "-0.0025" }
+  ]
+}

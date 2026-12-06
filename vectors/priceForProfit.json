@@ -1,0 +1,13 @@
+{
+  "function": "priceForProfit",
+  "cases": [
+    { "name": "buy target price for a profit", "args": { "openPrice": "1.1", "profit": "125", "side": "buy", "lots": "0.5", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.1025" },
+    { "name": "sell stop price for a loss", "args": { "openPrice": "1.1", "profit": "-100", "side": "sell", "lots": "1", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.101" },
+    { "name": "sell target on USDJPY with conversion", "args": { "openPrice": "150.25", "profit": "475.7", "side": "sell", "lots": "2", "instrument": {"symbol":"USDJPY","pipSize":"0.01","tickSize":"0.001","contractSize":"100000"}, "conversionRate": "0.0067" }, "expected": "149.895" },
+    { "name": "a repeating result snaps to the nearest tick", "args": { "openPrice": "1.1", "profit": "10", "side": "buy", "lots": "0.3", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.10033" },
+    { "name": "a repeating result snapped up", "args": { "openPrice": "1.1", "profit": "10", "side": "buy", "lots": "0.3", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"}, "rounding": "up" }, "expected": "1.10034" },
+    { "name": "a repeating result snapped down", "args": { "openPrice": "1.1", "profit": "10", "side": "buy", "lots": "0.3", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"}, "rounding": "down" }, "expected": "1.10033" },
+    { "name": "zero profit returns the open price", "args": { "openPrice": "1.1", "profit": "0", "side": "buy", "lots": "1", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.1" },
+    { "name": "zero lots is rejected", "args": { "openPrice": "1.1", "profit": "10", "side": "buy", "lots": "0", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "throws": true }
+  ]
+}

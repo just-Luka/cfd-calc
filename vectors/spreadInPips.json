@@ -1,0 +1,9 @@
+{
+  "function": "spreadInPips",
+  "cases": [
+    { "name": "EURUSD 1.2 pips", "args": { "bid": "1.10000", "ask": "1.10012", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "1.2" },
+    { "name": "USDJPY 1.3 pips", "args": { "bid": "150.250", "ask": "150.263", "instrument": {"symbol":"USDJPY","pipSize":"0.01","tickSize":"0.001","contractSize":"100000"} }, "expected": "1.3" },
+    { "name": "zero spread", "args": { "bid": "1.1", "ask": "1.1", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "0" },
+    { "name": "a crossed quote gives a negative spread", "args": { "bid": "1.10012", "ask": "1.10000", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "-1.2" }
+  ]
+}

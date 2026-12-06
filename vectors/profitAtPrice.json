@@ -1,0 +1,11 @@
+{
+  "function": "profitAtPrice",
+  "cases": [
+    { "name": "buy gains when price rises", "args": { "openPrice": "1.1", "closePrice": "1.1025", "side": "buy", "lots": "0.5", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "125" },
+    { "name": "sell loses when price rises", "args": { "openPrice": "1.1", "closePrice": "1.1025", "side": "sell", "lots": "0.5", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "-125" },
+    { "name": "sell on USDJPY converted to USD", "args": { "openPrice": "150.25", "closePrice": "149.895", "side": "sell", "lots": "2", "instrument": {"symbol":"USDJPY","pipSize":"0.01","tickSize":"0.001","contractSize":"100000"}, "conversionRate": "0.0067" }, "expected": "475.7" },
+    { "name": "losing buy on an index, converted", "args": { "openPrice": "18000", "closePrice": "17950.5", "side": "buy", "lots": "3", "instrument": {"symbol":"INDEX","pipSize":"1","tickSize":"0.1","contractSize":"1"}, "conversionRate": "0.79" }, "expected": "-117.315" },
+    { "name": "no price change is zero", "args": { "openPrice": "1.1", "closePrice": "1.1", "side": "buy", "lots": "1", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "expected": "0" },
+    { "name": "negative lots is rejected", "args": { "openPrice": "1.1", "closePrice": "1.2", "side": "buy", "lots": "-1", "instrument": {"symbol":"EURUSD","pipSize":"0.0001","tickSize":"0.00001","contractSize":"100000"} }, "throws": true }
+  ]
+}
