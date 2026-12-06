@@ -10,6 +10,8 @@ Every trading front end has to answer the same questions before an order is sent
 
 **Status: 0.1, early.** The results are indicative estimates. The figures a broker's trading server reports are the authoritative ones.
 
+![One order ticket, every number from cfd-calc](order-ticket.jpg)
+
 ## Installation
 
 ```sh
